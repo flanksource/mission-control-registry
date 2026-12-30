@@ -57,7 +57,7 @@ var _ = Describe("MSSQL Bundle", Ordered, ginkgo.FlakeAttempts(3), func() {
 			resp, err := mcInstance.GetScraper(string(mainScraper.GetUID())).Run()
 			Expect(err).NotTo(HaveOccurred())
 			Expect(resp.Errors).To(BeEmpty(), "Expected no errors from scraper run")
-			logger.Infof(clicky.MustFormat(resp.Summary))
+			logger.Infof("%s", clicky.MustFormat(resp.Summary))
 			By(clicky.MustFormat(resp.Summary))
 		})
 
@@ -69,7 +69,7 @@ var _ = Describe("MSSQL Bundle", Ordered, ginkgo.FlakeAttempts(3), func() {
 			resp, err := mcInstance.GetScraper(string(incrementalScraper.GetUID())).Run()
 			Expect(err).NotTo(HaveOccurred())
 			Expect(resp.Errors).To(BeEmpty(), "Expected no errors from scraper run")
-			logger.Infof(clicky.MustFormat(resp.Summary))
+			logger.Infof("%s", clicky.MustFormat(resp.Summary))
 			By(clicky.MustFormat(resp.Summary))
 		})
 
