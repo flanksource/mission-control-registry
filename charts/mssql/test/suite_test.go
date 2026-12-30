@@ -191,7 +191,7 @@ var _ = AfterSuite(func() {
 func setupSqlServer() (*sql.DB, string, error) {
 	result, err := k8s.ApplyFile(context.Background(), "sqlserver.yaml")
 	Expect(err).NotTo(HaveOccurred())
-	logger.Infof(result.Pretty().ANSI())
+	logger.Infof("%s", result.Pretty().ANSI())
 	Expect(err).NotTo(HaveOccurred(), "Failed to deploy test SQL Server: %s", result)
 
 	mssqlNs := "default"
